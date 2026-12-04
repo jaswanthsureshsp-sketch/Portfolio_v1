@@ -2,219 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <style>
-    /* Critical CSS — inline to prevent flash of unstyled content */
-    *{margin:0;padding:0;box-sizing:border-box}
-    html,body{width:100%;height:100%;overflow:hidden;background:#B8BEC9;}
-    #loader{position:fixed;inset:0;z-index:1000;background:#B8BEC9;display:flex;align-items:center;justify-content:center;}
-    #canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;}
-    #hud{position:fixed;inset:0;z-index:10;pointer-events:none;}
+    /* Critical inline background to prevent flash before CSS loads */
+    html, body {
+      margin: 0;
+      background-color: #0A0A0F;
+      color: #FFFFFF;
+    }
   </style>
-  <meta name="theme-color" content="#B8BEC9" />
+  <meta name="theme-color" content="#0A0A0F" />
 
   <!-- SEO -->
-  <title>Jaswanth SP — Backend Engineer</title>
-  <meta name="description" content="Portfolio of Jaswanth SP — Backend Engineer building scalable backend systems and APIs. Chennai, India." />
-  <meta name="keywords" content="Jaswanth SP, Backend Engineer, Backend Developer, Java, Spring Boot, API, Portfolio" />
+  <title>Jaswanth SP - Backend Developer</title>
+  <meta name="description" content="Portfolio of Jaswanth SP, a backend developer in Chennai, India, building scalable backend systems and APIs with Java, Spring Boot, MySQL and Redis." />
+  <meta name="keywords" content="Jaswanth SP, Backend Developer, Java, Spring Boot, REST APIs, MySQL, Redis, Portfolio" />
   <meta name="author" content="Jaswanth SP" />
-  <link rel="canonical" href="https://jaswanthsp.dev" />
+  <link rel="canonical" href="https://jaswanthsp-dev.vercel.app" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jaswanthsp.dev" />
-  <meta property="og:title" content="Jaswanth SP — Backend Engineer" />
-  <meta property="og:description" content="Building scalable backend systems and APIs. Chennai, India." />
-  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:site_name" content="Jaswanth SP" />
+  <meta property="og:url" content="https://jaswanthsp-dev.vercel.app" />
+  <meta property="og:title" content="Jaswanth SP - Backend Developer" />
+  <meta property="og:description" content="Portfolio of Jaswanth SP, a backend developer in Chennai, India, building scalable backend systems and APIs with Java, Spring Boot, MySQL and Redis." />
+  <meta property="og:image" content="https://jaswanthsp-dev.vercel.app/og-image.png" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Jaswanth SP — Backend Engineer" />
-  <meta name="twitter:description" content="Building scalable backend systems and APIs." />
+  <meta name="twitter:title" content="Jaswanth SP - Backend Developer" />
+  <meta name="twitter:description" content="Portfolio of Jaswanth SP, a backend developer in Chennai, India, building scalable backend systems and APIs with Java, Spring Boot, MySQL and Redis." />
+  <meta name="twitter:image" content="https://jaswanthsp-dev.vercel.app/og-image.png" />
 
-  <!-- Fonts -->
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="/src/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- ─── Loading Screen ─── -->
-  <div id="loader" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:1000;background:#B8BEC9;display:flex;align-items:center;justify-content:center;">
-    <div class="loader-inner">
-      <div class="loader-logo">JSP</div>
-      <div class="loader-bar-wrap">
-        <div class="loader-bar" id="loader-bar"></div>
-      </div>
-      <div class="loader-count" id="loader-count">000</div>
-      <div class="loader-label">INITIALISING_SYSTEM</div>
-    </div>
-  </div>
-
-  <!-- ─── No-WebGL Fallback ─── -->
-  <div id="no-webgl" hidden>
-    <div class="fallback-inner">
-      <h1>JASWANTH SP</h1>
-      <p class="fallback-role">Backend Engineer &amp; Developer</p>
-      <p class="fallback-bio">Building scalable backend systems and working with APIs to solve complex engineering challenges.</p>
-      <div class="fallback-links">
-        <a href="https://github.com/jaswanthsureshsp-sketch" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/jaswanth-sp-a70a4a39a" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:jaswanthsureshsp@gmail.com">Email</a>
-      </div>
-      <p class="fallback-location">CHENNAI, IN</p>
-    </div>
-  </div>
-
-  <!-- ─── Main Canvas ─── -->
-  <canvas id="canvas" aria-label="3D interactive portfolio scene"></canvas>
-
-  <!-- ─── HUD Overlay ─── -->
-  <div id="hud" class="hud" aria-hidden="true">
-
-    <!-- Top Left -->
-    <div class="hud-tl" id="hud-tl">
-      <div class="hud-name">JASWANTH SP</div>
-      <div class="hud-role">BACKEND ENGINEER</div>
-    </div>
-
-    <!-- Top Right -->
-    <div class="hud-tr" id="hud-tr">
-      <div class="hud-tagline">
-        <span>Building scalable</span>
-        <span>backend systems &amp;</span>
-        <span>APIs to solve complex</span>
-        <span>engineering challenges.</span>
-      </div>
-      <div class="hud-code">PORTFOLIO_01</div>
-    </div>
-
-    <!-- Bottom Left -->
-    <div class="hud-bl" id="hud-bl">
-      <button class="hud-sound" id="sound-toggle" aria-label="Toggle sound">
-        <span class="sound-icon">◎</span>
-        <span class="sound-label" id="sound-label">SOUND: ON</span>
-      </button>
-      <div class="hud-location">CHENNAI, IN</div>
-    </div>
-
-    <!-- Bottom Right -->
-    <div class="hud-br" id="hud-br">
-      <div class="hud-scene-indicator">
-        <span id="scene-dot-0" class="scene-dot active" title="Intro"></span>
-        <span id="scene-dot-1" class="scene-dot" title="Showcase" hidden></span>
-        <span id="scene-dot-2" class="scene-dot" title="Contact"></span>
-      </div>
-      <div class="hud-scroll-hint" id="scroll-hint">SCROLL TO EXPLORE ↓</div>
-    </div>
-
-    <!-- Scene 2 specific: project nav arrows -->
-    <div class="proj-nav" id="proj-nav" hidden>
-      <button class="proj-arrow" id="proj-prev" aria-label="Previous project">←</button>
-      <span class="proj-count" id="proj-count"></span>
-      <button class="proj-arrow" id="proj-next" aria-label="Next project">→</button>
-    </div>
-
-    <!-- Scene 2 specific: project info panel -->
-    <div class="proj-info" id="proj-info" hidden>
-      <div class="proj-index" id="proj-index"></div>
-      <h2 class="proj-title" id="proj-title"></h2>
-      <p class="proj-desc" id="proj-desc"></p>
-      <a class="proj-link" id="proj-link" href="#" target="_blank" rel="noopener">[ VIEW PROJECT ]</a>
-    </div>
-
-    <!-- Scene 2 specific: social links -->
-    <div class="social-links" id="social-links" hidden>
-      <a href="https://github.com/jaswanthsureshsp-sketch" target="_blank" rel="noopener" class="social-link" id="link-github">[ GITHUB ]</a>
-      <a href="https://www.linkedin.com/in/jaswanth-sp-a70a4a39a" target="_blank" rel="noopener" class="social-link" id="link-linkedin">[ LINKEDIN ]</a>
-      <a href="mailto:jaswanthsureshsp@gmail.com" class="social-link" id="link-email">[ EMAIL ]</a>
-    </div>
-
-    <!-- Scene 3 specific: contact panel -->
-    <div class="contact-panel" id="contact-panel" hidden>
-      <div class="contact-code">CONTACT_03</div>
-      <h2 class="contact-title">LET'S BUILD<br/>SOMETHING.</h2>
-      <a href="mailto:jaswanthsureshsp@gmail.com" class="contact-email" id="contact-email" aria-label="Send email to Jaswanth SP">
-        <span class="email-icon">✉</span>
-        <span class="email-text">jaswanthsureshsp@gmail.com</span>
-      </a>
-      <div class="contact-links">
-        <a href="https://github.com/jaswanthsureshsp-sketch" target="_blank" rel="noopener" class="bracket-link">[ GitHub ]</a>
-        <a href="https://www.linkedin.com/in/jaswanth-sp-a70a4a39a" target="_blank" rel="noopener" class="bracket-link">[ LinkedIn ]</a>
-      </div>
-      <button class="contact-back bracket-link" id="contact-back">[ Back to Start ]</button>
-    </div>
-
-    <!-- Scene 3 specific: contact hint -->
-    <div class="contact-hint" id="contact-hint" hidden>
-      <span>CLICK THE PORTAL</span>
-    </div>
-
-    <!-- Module 4: Stage Carousel UI & Interactive Controls -->
-    <div id="stage-carousel" class="stage-carousel" aria-label="Social directory carousel" hidden>
-      <div class="stage-carousel-top">
-        <span class="stage-code">STAGE_03 // DIRECTORY</span>
-        <button id="stage-return-btn" class="stage-return-btn" aria-label="Return to igloo hero">
-          <span class="return-arrow">↑</span>
-          <span class="return-text">[ RETURN TO IGLOO ]</span>
-        </button>
-      </div>
-
-      <div class="stage-carousel-main">
-        <button id="stage-arrow-prev" class="stage-nav-arrow" aria-label="Previous social item">‹</button>
-        <div class="stage-items" id="stage-items" role="tablist">
-          <button class="stage-item active" data-index="0" role="tab" id="stage-item-0" aria-selected="true">
-            <span class="stage-item-bracket">[</span>
-            <span class="stage-item-label">GitHub</span>
-            <span class="stage-item-bracket">]</span>
-          </button>
-          <button class="stage-item" data-index="1" role="tab" id="stage-item-1" aria-selected="false">
-            <span class="stage-item-bracket">[</span>
-            <span class="stage-item-label">LinkedIn</span>
-            <span class="stage-item-bracket">]</span>
-          </button>
-          <button class="stage-item" data-index="2" role="tab" id="stage-item-2" aria-selected="false">
-            <span class="stage-item-bracket">[</span>
-            <span class="stage-item-label">Email</span>
-            <span class="stage-item-bracket">]</span>
-          </button>
-        </div>
-        <button id="stage-arrow-next" class="stage-nav-arrow" aria-label="Next social item">›</button>
-      </div>
-
-      <div class="stage-action-bar" id="stage-action-bar">
-        <a id="stage-action-link" class="stage-action-btn" href="https://github.com/jaswanthsureshsp-sketch" target="_blank" rel="noopener noreferrer">
-          <span id="stage-action-text">OPEN GITHUB</span>
-          <span class="stage-action-arrow">↗</span>
-        </a>
-        <div id="stage-copy-pill" class="stage-copy-pill" hidden>
-          <span class="copy-email-addr">jaswanthsureshsp@gmail.com</span>
-          <button id="stage-copy-btn" class="stage-copy-btn" aria-label="Copy email address to clipboard">
-            <span id="stage-copy-label">COPY</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ─── Crosshair Markers (Scene 1) ─── -->
-  <div class="markers" id="markers" aria-hidden="true">
-    <div class="marker" id="marker-0" data-label="01">
-      <div class="marker-cross"></div>
-      <span class="marker-text">ABOUT</span>
-    </div>
-    <div class="marker" id="marker-1" data-label="02" hidden>
-      <div class="marker-cross"></div>
-      <span class="marker-text">PROJECTS</span>
-    </div>
-    <div class="marker" id="marker-2" data-label="03">
-      <div class="marker-cross"></div>
-      <span class="marker-text">CONTACT</span>
-    </div>
-  </div>
+  <header id="site-header" class="site-header"></header>
+  <main id="main-content"></main>
+  <footer id="site-footer" class="site-footer"></footer>
 
   <script type="module" src="/src/main.js"></script>
 </body>
