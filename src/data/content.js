@@ -18,7 +18,7 @@ export const CONTENT = {
   identity: {
     monogram: 'JS',
     name: 'Jaswanth SP',
-    role: 'BACKEND DEVELOPER',
+    role: 'Full Stack Developer',
     location: 'CHENNAI, IN',
   },
 
@@ -36,9 +36,9 @@ export const CONTENT = {
 
   hero: {
     name: 'Jaswanth SP',
-    role: 'BACKEND DEVELOPER',
+    role: 'Full Stack Developer',
     description:
-      'Building scalable backend systems & APIs to solve complex engineering challenges.',
+      'Turning your business goals into scalable digital platforms that increases visibility and accelerate growth.',
     primaryCta: {
       label: 'Contact Me',
       href: '#contact',
