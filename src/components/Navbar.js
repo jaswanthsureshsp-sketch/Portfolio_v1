@@ -22,7 +22,6 @@ export function renderNavbar({ identity, nav }) {
     <div class="container nav-inner">
       <a class="nav-brand" href="#hero" aria-label="${escapeHtml(identity.name)} home">
         <span class="nav-monogram" aria-hidden="true">${renderIcon('monogram')}</span>
-        <span class="nav-name">${escapeHtml(identity.name)}</span>
       </a>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
