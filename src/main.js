@@ -8,7 +8,7 @@ import './styles/main.css';
 
 import { CONTENT } from './data/content.js';
 import { renderNavbar, initNavbar, initActiveSectionHighlight } from './components/Navbar.js';
-import { renderHero } from './components/Hero.js';
+import { renderHero, initHeroCarousel } from './components/Hero.js';
 import { renderFeatureStrip } from './components/FeatureStrip.js';
 import { renderAbout } from './components/About.js';
 import { renderWhatIDo } from './components/WhatIDo.js';
@@ -64,6 +64,7 @@ function mount() {
       renderWhatIDo(CONTENT),
       renderContact(CONTENT),
     ].join('');
+    initHeroCarousel();
   }
 
   if (footerEl) {

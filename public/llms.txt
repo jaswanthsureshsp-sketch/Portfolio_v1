@@ -1,0 +1,27 @@
+# Jaswanth SP — Full Stack Developer
+
+> Full Stack Developer based in Chennai, India, building scalable web platforms, REST APIs, and brand/pitch assets that increase visibility and accelerate business growth.
+
+## Identity & Contact
+- **Name:** Jaswanth SP
+- **Role:** Full Stack Developer
+- **Location:** Chennai, Tamil Nadu, India
+- **Website:** https://jaswanthsp-dev.vercel.app/
+- **Email:** jaswanthsureshsp@gmail.com
+- **GitHub:** https://github.com/jaswanthsureshsp-sketch
+- **LinkedIn:** https://www.linkedin.com/in/jaswanth-sp-a70a4a39a
+
+
+## Services & Client Outcomes
+1. **API Design & Development:** Predictable, scalable REST APIs built with Java & Spring Boot, clean controller-service boundaries, DTO validation, and OpenAPI documentation.
+2. **Database Architecture & Query Optimization:** Normalized MySQL relational schemas, composite indexing, and ACID transactional workflows for fast, consistent data handling.
+3. **Caching & System Performance:** Redis caching layers, TTL invalidation rules, and API rate limiting to cut response times and handle traffic spikes.
+4. **Authentication & Backend Security:** Stateless JWT authentication, Spring Security, BCrypt hashing, and Role-Based Access Control (RBAC).
+5. **Poster Designing & Product Design:** Print and digital shop advertisements, social media creatives, and product visual mockups.
+6. **Startup Pitch, PPT & Proposals:** Investor pitch decks, executive slide structures, and B2B client project proposals.
+
+## Technical Stack
+- **Backend:** Java, Spring Boot, Spring Security, JWT, REST APIs, Maven
+- **Databases & Caching:** MySQL 9, Redis, Spring Data JPA, Hibernate
+- **Frontend & Tooling:** HTML5, CSS3, Vanilla JavaScript, Vite, Git, Postman
+- **Design & Strategy:** Figma, Canva Pro, PowerPoint, Google Slides
