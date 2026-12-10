@@ -3,7 +3,6 @@
  * Edit values here without modifying component templates.
  */
 
-
 const LINKS = {
   github: 'https://github.com/jaswanthsureshsp-sketch',
   linkedin: 'https://www.linkedin.com/in/jaswanth-sp-a70a4a39a',
@@ -12,6 +11,7 @@ const LINKS = {
   // Leaving this null keeps Resume hidden while leaving the slot ready.
   resume: null,
 };
+
 export const heroServices = [
   {
     id: 'api-development',
@@ -136,7 +136,7 @@ export const heroServices = [
     shortOutcome: 'Persuasive investor pitch decks and client proposals built to win buy-in.',
     hoverSummary:
       'Structuring clear problem-solution narratives, market positioning, and executive presentations that help founders and teams close deals and funding.',
-    image: '/images/service-pitch.jpg   ',
+    image: '/images/service-pitch.jpg',
     fallbackGradient: 'linear-gradient(135deg, #0f172a 0%, #2563eb 55%, #bfdbfe 100%)',
     outcomes: [
       'Clear, persuasive storytelling that communicates your value proposition in minutes',
@@ -152,7 +152,6 @@ export const heroServices = [
     techStack: ['PowerPoint', 'Google Slides', 'Figma', 'Product Storytelling'],
   },
 ];
-
 
 export const CONTENT = {
   links: LINKS,
@@ -187,7 +186,6 @@ export const CONTENT = {
       href: LINKS.github,
       external: true,
     },
-  
   },
 
   // Shared across the Hero bottom strip and the "What I Do" section
@@ -228,15 +226,50 @@ export const CONTENT = {
   technologiesLabel: 'TECHNOLOGIES:',
   technologies: ['Java', 'Spring Boot', 'REST APIs', 'MySQL', 'Redis', 'Git'],
 
-  // TODO: Replace this placeholder bio with your own story (kept factual to your profile).
   about: {
     eyebrow: 'ABOUT',
     heading: 'Who am I',
+    subtitle: 'Full Stack Developer focused on building reliable web platforms & APIs',
     paragraphs: [
-      'I am Jaswanth SP, a Full Stack Developer based in Chennai, India, focused on building reliable server-side applications and well-structured APIs.',
+      'I am Jaswanth SP, a Full Stack Developer based in Chennai, India, with a BSc in Cyber Security and an MSc in Information Technology, focused on building reliable server-side applications and well-structured APIs.',
       'My core toolkit centers on Java, Spring Boot, MySQL, and Redis — turning complex product requirements into clean, maintainable digital platforms.',
+      'open for services: backend and API development. database design, posters, and pitch decks. Have a project in mind? Let’s talk.',
     ],
-    resumeLabel: 'View Resume',
+    primaryAction: {
+      label: 'KNOW ME',
+      href: '#know-me',
+    },
+    socials: [
+      {
+        id: 'linkedin',
+        label: 'LINKEDIN',
+        href: LINKS.linkedin,
+        icon: 'linkedin',
+      },
+      {
+        id: 'github',
+        label: 'GITHUB',
+        href: LINKS.github,
+        icon: 'github',
+      },
+      {
+        id: 'x',
+        label: 'X',
+        href: 'https://x.com/jaswanthspci5h',
+        icon: 'x',
+        iconOnly: true,
+      },
+      {
+        id: 'instagram',
+        label: 'INSTAGRAM',
+        href: 'https://www.instagram.com/java.dev_?gwpx=Z3pkbng3NHJldWQ0',
+        icon: 'instagram',
+      },
+    ],
+    photo: {
+      src: '/images/about-visual.jpg',
+      alt: 'Jaswanth SP - Full Stack Developer',
+    },
   },
 
   whatIDo: {
