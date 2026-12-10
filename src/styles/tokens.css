@@ -45,9 +45,9 @@
   --leading-normal: 1.6;
 
   /* Layout & Spacing */
-  --container-max:  1140px;
-  --container-pad:  clamp(1.25rem, 4vw, 2.5rem);
-  --section-gap:    clamp(4.5rem, 8vw, 6.5rem);
+--container-max: 90rem;
+  --container-pad:  clamp(1.25rem, 3.5vw, 3rem);
+  --section-gap:    clamp(3.5rem, 6vw, 65rem);
   --nav-height:     4.5rem;
 
   /* Radii */

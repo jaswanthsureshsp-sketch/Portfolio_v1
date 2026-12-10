@@ -418,7 +418,7 @@ section[id] {
   color: #334155;
 }
 
-/* Hover-to-Reveal Outcome Panel (BCG Signature Flip) */
+/* Hover-to-Reveal Outcome Panel */
 .bcg-card-hover-panel {
   position: absolute;
   inset: 0;
@@ -885,55 +885,142 @@ section[id] {
   padding: 0.28rem 0.7rem;
 }
 
-/* ─── About Section ─── */
-.about-card {
+/* ─── About Section (Two-Column Split + Action & Social Pills) ─── */
+#about.section {
+  min-height: calc(100svh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  padding-block: clamp(2.5rem, 4.5vh, 4rem);
+}
+
+#about.section > * {
+  width: 100%;
+}
+
+.about-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.about-heading {
+  font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--color-text);
+}
+
+.about-lead {
+  margin-top: 1.1rem;
+  max-width: 40rem;
+  font-size: clamp(1.15rem, 1.75vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--color-accent);
 }
 
 .about-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.about-paragraph {
-  font-size: 0.975rem;
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
-}
-
-.about-meta {
+  margin-top: 1.5rem;
+  max-width: 62ch;
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-  padding-left: clamp(0rem, 2vw, 1.5rem);
-  border-left: 1px solid var(--color-divider);
 }
 
-.about-meta-item {
+.about-paragraph {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.72;
+  color: var(--color-text-secondary);
+}
+
+.about-pills-row {
+  margin-top: 2.15rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.about-meta-label {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+.about-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.55rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-accent-text);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
 }
 
-.about-meta-value {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--color-text);
+.about-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+}
+
+.about-pill-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+  padding-inline: 1.45rem;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+
+.about-pill-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+.about-pill-icon {
+  width: 2.55rem;
+  padding: 0;
+}
+
+.about-media {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.about-photo-card {
+  width: min(100%, 32rem);
+  max-height: 72svh;
+  aspect-ratio: 3 / 4;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  background-color: var(--color-surface-hover);
+  box-shadow: 0 24px 54px rgba(15, 23, 42, 0.13);
+}
+
+.about-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 /* ─── Contact Section ─── */
@@ -1058,7 +1145,7 @@ section[id] {
 }
 
 /* ─── Tablet Breakpoint (640px – 1024px) ─── */
-@media (max-width: 1024px) {
+@media (max-width: 1052px) {
   .bcg-card.is-outer-left,
   .bcg-card.is-outer-right {
     display: none;
@@ -1079,18 +1166,21 @@ section[id] {
 
 /* Tablet Portrait & Narrow Tablet (768px – 959px) */
 @media (max-width: 959px) {
-  .about-card {
+#about.section {
+  padding-block: clamp(3.5rem, 7vh, 5.5rem);
+}
+  .about-split{
     grid-template-columns: 1fr;
+    gap: 2.25rem;
   }
 
-  .about-meta {
-    padding-left: 0;
-    padding-top: 1.25rem;
-    border-left: 0;
-    border-top: 1px solid var(--color-divider);
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1.25rem 2.25rem;
+  .about-media{
+  justify-content: center;
+  }
+
+  .about-photo-card {
+    width: min(100%, 21rem);
+    max-height: none;
   }
 }
 
