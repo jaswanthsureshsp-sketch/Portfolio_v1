@@ -235,6 +235,7 @@ export const CONTENT = {
       'My core toolkit centers on Java, Spring Boot, MySQL, and Redis — turning complex product requirements into clean, maintainable digital platforms.',
       'open for services: backend and API development. database design, posters, and pitch decks. Have a project in mind? Let’s talk.',
     ],
+
     primaryAction: {
       label: 'KNOW ME',
       href: '#know-me',
