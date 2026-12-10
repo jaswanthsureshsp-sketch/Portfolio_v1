@@ -935,6 +935,10 @@ section[id] {
   line-height: 1.72;
   color: var(--color-text-secondary);
 }
+.about-highlights {
+  font-weight: 700;
+  color: var(--color-accent);
+}
 
 .about-pills-row {
   margin-top: 2.15rem;
